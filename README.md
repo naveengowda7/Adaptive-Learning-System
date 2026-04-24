@@ -29,7 +29,7 @@ docker cp scripts/seed-projects.js ai_tutor_backend:/app/seed-projects.js
 docker exec ai_tutor_backend node /app/seed-projects.js
 ```
 
-## 3. Done ✅
+## 3. Done
 
 Your app should now be up and running with all initial data loaded.
 
