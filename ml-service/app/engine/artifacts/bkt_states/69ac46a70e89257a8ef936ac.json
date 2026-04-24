@@ -1,0 +1,8 @@
+{
+  "data_types": 0.9598,
+  "variables": 0.9985,
+  "type_casting": 0.9598,
+  "conditionals": 0.3987,
+  "comparison_operators": 0.3777,
+  "boolean_logic": 0.3987
+}

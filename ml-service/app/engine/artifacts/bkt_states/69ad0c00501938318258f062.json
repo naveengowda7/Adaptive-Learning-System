@@ -1,0 +1,12 @@
+{
+  "data_types": 0.9322,
+  "variables": 0.7045,
+  "type_casting": 0.9996,
+  "conditionals": 0.9996,
+  "comparison_operators": 0.7045,
+  "boolean_logic": 0.9322,
+  "indexing": 0.9322,
+  "slicing": 0.5778,
+  "list_methods": 0.5778,
+  "list_comprehension": 0.2979
+}

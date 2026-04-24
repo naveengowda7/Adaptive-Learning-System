@@ -1,0 +1,98 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: ai_tutor_mongo
+    restart: unless-stopped
+    ports:
+      - "27117:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./scripts/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - ai_tutor_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: ai_tutor_backend
+    restart: unless-stopped
+    ports:
+      - "4100:4000"
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN}
+      - CEREBRAS_API_KEY=${CEREBRAS_API_KEY}
+      - CEREBRAS_MODEL=${CEREBRAS_MODEL}
+      - CEREBRAS_BASE_URL=${CEREBRAS_BASE_URL}
+      - ML_SERVICE_URL=${ML_SERVICE_URL}
+      - SANDBOX_URL=${SANDBOX_URL}
+      - PORT=4000
+      - NODE_ENV=${NODE_ENV}
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - mongo
+    networks:
+      - ai_tutor_net
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: ai_tutor_ml
+    restart: unless-stopped
+    ports:
+      - "5100:5000"
+    volumes:
+      - ./ml-service:/app
+      - ./exports:/app/exports          # Excel exports saved here on host machine
+    environment:
+      - EXPORT_DIR=/app/exports
+    networks:
+      - ai_tutor_net
+
+  sandbox:
+    build:
+      context: ./sandbox
+      dockerfile: Dockerfile.api
+    container_name: ai_tutor_sandbox
+    restart: unless-stopped
+    ports:
+      - "5101:5001"
+    environment:
+      - SANDBOX_URL=${SANDBOX_URL}
+    volumes:
+      - ./sandbox:/app
+      - /app/node_modules
+    networks:
+      - ai_tutor_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: ai_tutor_frontend
+    restart: unless-stopped
+    ports:
+      - "3100:3000"
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL}
+      - REACT_APP_SANDBOX_URL=${REACT_APP_SANDBOX_URL}
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - ai_tutor_net
+
+volumes:
+  mongo_data:
+
+networks:
+  ai_tutor_net:
+    driver: bridge

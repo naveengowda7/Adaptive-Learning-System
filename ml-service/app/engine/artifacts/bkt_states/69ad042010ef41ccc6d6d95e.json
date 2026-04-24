@@ -1,0 +1,16 @@
+{
+  "data_types": 0.9322,
+  "variables": 0.7045,
+  "type_casting": 0.9996,
+  "conditionals": 0.9997,
+  "comparison_operators": 0.9322,
+  "boolean_logic": 0.9998,
+  "indexing": 0.9322,
+  "slicing": 0.2693,
+  "list_methods": 0.5778,
+  "list_comprehension": 0.9966,
+  "for_loops": 0.9976,
+  "range": 0.7045,
+  "loop_control": 0.9322,
+  "while_loops": 0.7045
+}

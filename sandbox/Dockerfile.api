@@ -1,0 +1,17 @@
+FROM node:20-alpine
+
+# Install Python for running Python sandbox code
+RUN apk add --no-cache python3 py3-pip
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+RUN mkdir -p /tmp/sandbox
+
+EXPOSE 5001
+
+CMD ["node", "index.js"]
